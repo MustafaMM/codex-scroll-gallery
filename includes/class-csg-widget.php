@@ -188,15 +188,15 @@ class Codex_Scroll_Gallery_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
-			'scrub_smoothing',
+			'scroll_continuity',
 			array(
-				'label'       => esc_html__( 'Scrub smoothing', 'codex-scroll-gallery' ),
+				'label'       => esc_html__( 'Scroll continuity', 'codex-scroll-gallery' ),
 				'type'        => Controls_Manager::NUMBER,
-				'min'         => 0,
-				'max'         => 2,
-				'step'        => 0.1,
-				'default'     => 0,
-				'description' => esc_html__( '0 follows the scrollbar exactly; higher values add catch-up time.', 'codex-scroll-gallery' ),
+				'min'         => 0.05,
+				'max'         => 0.5,
+				'step'        => 0.01,
+				'default'     => 0.18,
+				'description' => esc_html__( 'A short local ease, in seconds, that lets the motion decelerate after scrolling stops.', 'codex-scroll-gallery' ),
 			)
 		);
 
@@ -473,13 +473,13 @@ class Codex_Scroll_Gallery_Widget extends Widget_Base {
 		$featured_index = max( 0, min( count( $items ) - 1, absint( $settings['featured_index'] ) - 1 ) );
 		$distance       = isset( $settings['scroll_distance']['size'] ) ? absint( $settings['scroll_distance']['size'] ) : 300;
 		$zoom           = isset( $settings['image_zoom'] ) ? (float) $settings['image_zoom'] : 1.55;
-		$scrub          = isset( $settings['scrub_smoothing'] ) ? (float) $settings['scrub_smoothing'] : 0;
+		$continuity     = isset( $settings['scroll_continuity'] ) ? (float) $settings['scroll_continuity'] : 0.18;
 		$darkness       = isset( $settings['final_darkness']['size'] ) ? (float) $settings['final_darkness']['size'] : 50;
 		$brightness     = max( 0.2, min( 1, 1 - ( $darkness / 100 ) ) );
 
 		$data = array(
 			'scrollDistance' => max( 100, min( 600, $distance ) ),
-			'scrub'          => max( 0, min( 2, $scrub ) ),
+			'continuity'     => max( 0.05, min( 0.5, $continuity ) ),
 			'imageZoom'      => max( 1, min( 2.2, $zoom ) ),
 			'mobileBehavior' => 'animate' === $settings['mobile_behavior'] ? 'animate' : 'static',
 		);

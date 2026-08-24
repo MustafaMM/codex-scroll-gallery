@@ -177,7 +177,7 @@
 			}
 
 			const distance = clamp( Number( this.settings.scrollDistance ) || 300, 100, 600 );
-			const smoothing = clamp( Number( this.settings.scrub ) || 0, 0, 2 );
+			const smoothing = clamp( Number( this.settings.continuity ) || 0.18, 0.05, 0.5 );
 			this.attachNativeScroll( distance, smoothing );
 		}
 
@@ -256,6 +256,7 @@
 			}
 
 			const value = clamp( progress );
+			this.root.dataset.csgRendered = value.toFixed( 4 );
 			this.items.forEach( ( item, index ) => {
 				const start = this.geometry.initialItems[ index ];
 				const end = this.geometry.finalItems[ index ];

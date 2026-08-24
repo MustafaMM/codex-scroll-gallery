@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Codex Scroll Gallery for Elementor
  * Description: A reusable, scroll-scrubbed image gallery that expands its featured image to a full-screen story panel.
- * Version: 1.0.12
+ * Version: 1.0.13
  * Author: Codex
  * Text Domain: codex-scroll-gallery
  * Requires at least: 6.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CSG_VERSION', '1.0.12' );
+define( 'CSG_VERSION', '1.0.13' );
 define( 'CSG_FILE', __FILE__ );
 define( 'CSG_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CSG_URL', plugin_dir_url( __FILE__ ) );
